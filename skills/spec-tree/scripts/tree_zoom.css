@@ -1,0 +1,52 @@
+.d2 > svg,
+pre.mermaid > svg {
+  cursor: zoom-in;
+}
+dialog.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+}
+.viewer .stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.viewer .stage.dragging {
+  cursor: grabbing;
+}
+.viewer .stage > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  max-width: none;
+  max-height: none;
+}
+.viewer .close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 16px;
+}
+.viewer .hint {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}

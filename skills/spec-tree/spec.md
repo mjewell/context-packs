@@ -66,6 +66,10 @@ When nesting, push the lowest-priority material down first. An agent may break t
 
 An edit deep in the tree can make an ancestor wrong, so a content change is finished only when the edited node's ancestors are accurate again.
 
+**Overview rule.** A node that describes a system, a subsystem or a flow gives its shape through its children: read alone, they are its stages, in the order they happen, or its main parts. Properties, edge cases and decisions go under the stage or part they're about. A term is defined under the first child that uses it, never in a sibling of the stages or parts. A rule that holds across all of them, such as what an agent may read, may follow them as a child of its own. The top level is the first case, since the root describes the whole system. A node that describes one thing, such as a check or a filter, lists its properties and decisions instead.
+
+- **Why:** a reader who opens a subsystem wants its shape before choosing a branch. Definitions beside the stages read as a glossary, and the flow ends up split across children the reader has to put back in order.
+
 **Parallel rule.** When a node lists cases of one kind, such as the kinds of a thing or the steps of a flow, each case is its own child. Anything said about one case goes under that case, not beside the cases as a sibling, so every case expands the same way.
 
 **Term rule.** A term is a name the project coined, or an ordinary word used in a narrower sense, such as "view" in this spec. Each node that uses a term links its first use to the node that defines it, as in `[[findings|finding]]`. Only the defining node leaves its own term unlinked. The tree's subject, the term its root names, stays unlinked too, since a link to the root only jumps to the top of the page. A term the tree defines nowhere gets defined in the highest node that uses it.
@@ -142,6 +146,7 @@ Objective breakage fails CI. Sizes only warn until they're far off, and judgment
 | Nested subtree of 60 words or fewer | Warn only | CI |
 | Parent doesn't contradict or overclaim | Judgment | Review agent |
 | Priority order followed | Judgment | Review agent |
+| A subsystem's children are its stages or parts | Judgment | Review agent |
 | Every rejection has its own `Rejected:` node | Judgment | Review agent |
 | Each node links its terms | Judgment | Review agent |
 | Structural commits change no claims | Judgment | Review agent |

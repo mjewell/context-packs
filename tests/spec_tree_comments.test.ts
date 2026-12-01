@@ -62,7 +62,7 @@ describe('what the page anchors comments on', () => {
     const c = await AnchorCase.make(t);
     c.write('review.tree.md', SMALL);
     const scripts = [...(await c.render()).matchAll(/<script type="module">([\s\S]*?)<\/script>/g)].map((m) => m[1]!);
-    assert.equal(scripts.length, 2);
+    assert.equal(scripts.length, 3);
 
     for (const [i, script] of scripts.entries()) {
       const file = path.join(c.root, `page${i}.mjs`);

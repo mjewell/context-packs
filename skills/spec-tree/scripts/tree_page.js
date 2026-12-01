@@ -89,6 +89,8 @@ document.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   // Keys typed into a text field, such as a comment's, move its cursor instead.
   if (e.target.matches('textarea, input')) return;
+  // Keys in the diagram viewer are its own, so the rows behind it don't move.
+  if (e.target.closest('dialog.viewer')) return;
   const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
   if (!keys.includes(e.key)) return;
   e.preventDefault();
