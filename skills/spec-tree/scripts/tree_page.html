@@ -52,7 +52,8 @@ pre.block { background:var(--chip); padding:10px; border-radius:6px; }
 .d2 { margin:6px 0 12px 24px; overflow-x:auto; }
 .d2 > svg { max-width:100%; max-height:360px; width:auto; height:auto; display:block; }
 .row:focus { outline:none; background:var(--focus); border-radius:4px; }
-@@comments_css@@</style></head>
+@@comments_css@@
+@@zoom_css@@</style></head>
 <body><main data-tree="@@file@@">
 <h1>@@title@@</h1>
 <p class="intro">@@intro@@</p>
@@ -60,6 +61,9 @@ pre.block { background:var(--chip); padding:10px; border-radius:6px; }
 <div class="tools"><button data-act="open">Expand all</button><button data-act="close">Collapse all</button></div>
 <ul>@@tree@@</ul>
 </main>
+<dialog class="viewer" aria-label="Diagram"><div class="stage"></div><button class="close" aria-label="Close">✕</button>
+<p class="hint">Scroll or pinch to zoom · drag to pan · double-click to fit · Esc to close</p></dialog>
 <script type="module">@@script@@</script>
 <script type="module">@@comments_script@@</script>
+<script type="module">@@zoom_script@@</script>
 </body></html>

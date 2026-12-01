@@ -34,13 +34,16 @@ const D2_ARGS = [
 const D2_STYLE = '**.style.font-size: 13\n(** -> **)[*].style.font-size: 12\n';
 const SCHEME = /^[a-z][a-z0-9+.-]*:/i;
 const SAFE_SCHEMES = new Set(['http:', 'https:', 'mailto:']);
-// The page, its script, and its comments, which a person leaves on nodes and copies to an agent. The comments' pure
-// logic is a module node can test, and the page inlines it ahead of the code that wires it to the page.
+// The page, its script, its comments, which a person leaves on nodes and copies to an agent, and its diagram viewer.
+// The comments' and the viewer's pure logic are modules node can test, and the page inlines each ahead of the code
+// that wires it to the page.
 const read = (name: string) => fs.readFileSync(path.join(import.meta.dirname, name), 'utf8');
 const TEMPLATE = read('tree_page.html');
 const SCRIPT = `\n${read('tree_page.js')}`;
 const COMMENTS_SCRIPT = read('tree_comments.mjs') + read('tree_comments_ui.js');
 const COMMENTS_CSS = read('tree_comments.css');
+const ZOOM_SCRIPT = read('tree_zoom.mjs') + read('tree_zoom_ui.js');
+const ZOOM_CSS = read('tree_zoom.css');
 
 const LINK_WHOLE = new RegExp(`^${LINK_SOURCE}$`, 'u');
 // The link's groups made non-capturing, so splitting on it keeps each part whole, as re.split does with one group.
@@ -221,6 +224,8 @@ export function page(root: Root, file: string): string {
     script: SCRIPT.replace('__MERMAID__', JSON.stringify(MERMAID)),
     comments_css: COMMENTS_CSS,
     comments_script: COMMENTS_SCRIPT,
+    zoom_css: ZOOM_CSS,
+    zoom_script: ZOOM_SCRIPT,
   };
   return TEMPLATE.replace(/@@(\w+)@@/g, (_m, key: string) => values[key]!);
 }
