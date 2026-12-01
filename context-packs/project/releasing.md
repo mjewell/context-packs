@@ -3,7 +3,7 @@ when: Releasing a new version to npm
 ---
 # Releasing
 
-`package.json` and `.claude-plugin/plugin.json` carry the same version: npm reads the first and Claude Code the second, so bump both in one commit. Each `npx context-packs@<version>` in `skills/` names that version too, so the skills run the CLI they were written for: bump them in the same commit, and the tests fail if one is missed. While the version is below 1.0, bump the minor version for a breaking change and the patch version otherwise.
+The version lives in `package.json`. Each `npx context-packs@<version>` in `skills/` names that version too, so the skills run the CLI they were written for: bump them in the same commit, and the tests fail if one is missed. While the version is below 1.0, bump the minor version for a breaking change and the patch version otherwise.
 
 `main` is protected, so the version commit lands through a PR. Merge it with a merge commit, not a squash, so the tagged commit itself ends up on `main`.
 
@@ -12,7 +12,6 @@ npm ci && npm run typecheck && npm run lint
 npm test
 git checkout -b release-<version>
 npm version patch --no-git-tag-version   # minor for a breaking change
-# set "version" in .claude-plugin/plugin.json to match
 git commit -am <version>
 git tag -a v<version> -m <version>
 npm publish                               # asks for 2FA in the browser
