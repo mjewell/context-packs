@@ -7,7 +7,7 @@ description: Sync context packs, which are shared agent rules and docs kept in o
 
 Done when the target repo's packs are what the user asked for and synced, any workspace above it is updated too, and the user has seen what changed, left uncommitted.
 
-1. Pick the target: the repo the user names, else the root of the repo this session is working in. Ask when neither settles it. The folder above several repos, which isn't a git repo itself, is synced the same way, as a workspace.
+1. Pick the target: the repo the user names, else the root of the repo this session is working in. Ask when neither settles it. A folder that holds several repos is synced the same way, as a workspace, whether or not it's a git repo itself.
 2. Run the tool through npx; it needs `git` and Node 22.18 or later:
    ```bash
    npx --yes context-packs@0.13.0 --dir <repo> <command>
@@ -28,5 +28,5 @@ Done when the target repo's packs are what the user asked for and synced, any wo
    - **Resync without changing anything:** no command.
    - **Check whether a resync is needed, writing nothing:** `check`. It exits 1 and names what's stale.
 5. If the repo's `AGENTS.md` or `CLAUDE.md` exists without a context-packs block, the tool stops, names the file, and prints two lines. When it names both files, ask the user which should hold the packs. Paste the lines into that file, after its intro and before its project-specific sections, then run the command again. If it says the file has blocks from an older version, follow the steps it prints, which `docs/reference.md` in mjewell/context-packs also lists under "Upgrading from 0.6", and show the user the result before going on.
-6. After an `update`, check the folder containing the repo. If it isn't a git repo and its `AGENTS.md` or `CLAUDE.md` has a `<!-- context-packs:start` line, it's a synced workspace: run `update` on it too, with `--dir` set to that folder. Workspace sessions read its copy, so it lags otherwise.
+6. After an `update`, check the folder containing the repo. If its `AGENTS.md` or `CLAUDE.md` has a `<!-- context-packs:start` line, it's a synced workspace, whether or not it's a git repo itself: run `update` on it too, with `--dir` set to that folder. Workspace sessions read its copy, so it lags otherwise.
 7. Report what changed in the repo, from the same `git status` as step 3, and whether the workspace was updated. Leave it uncommitted for the user.
