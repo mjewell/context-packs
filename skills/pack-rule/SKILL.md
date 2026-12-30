@@ -79,8 +79,14 @@ For a new doc or a changed `when`, add prompts to the evals of the pack holding 
 - Rename the billing page's heading.
 ```
 
-Running them costs tokens, so offer `npx context-packs@0.13.0 eval <doc>` and run it only if the user agrees.
+Running them costs tokens, so offer this, and run it only if the user agrees:
+
+```bash
+(cd / && npx --yes context-packs@0.13.0 --dir <full path to the repo> eval <doc>)
+```
+
+Keep the `cd /`, here and in the next step: inside mjewell/context-packs itself, npx takes the repo for an installed copy of the package and fails with `context-packs: not found`.
 
 ## 6. Resync and report
 
-Resync with `npx --yes context-packs@0.13.0`, or with the `context-packs` skill if it stops with an error. Report what changed, from `git status`, and leave it uncommitted.
+Resync with `(cd / && npx --yes context-packs@0.13.0 --dir <full path to the repo>)`, or with the `context-packs` skill if it stops with an error. Report what changed, from `git status`, and leave it uncommitted.
