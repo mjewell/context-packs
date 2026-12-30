@@ -10,9 +10,9 @@ Done when the target repo's packs are what the user asked for and synced, any wo
 1. Pick the target: the repo the user names, else the root of the repo this session is working in. Ask when neither settles it. A folder that holds several repos is synced the same way, as a workspace, whether or not it's a git repo itself.
 2. Run the tool through npx; it needs `git` and Node 22.18 or later:
    ```bash
-   npx --yes context-packs@0.13.0 --dir <repo> <command>
+   (cd / && npx --yes context-packs@0.13.0 --dir <full path to the repo> <command>)
    ```
-   The version is the one this skill was written for, so keep it as written.
+   Keep the `cd /`: inside mjewell/context-packs itself, npx takes the repo for an installed copy of the package and fails with `context-packs: not found`. Folders in `<command>` are still relative to the repo. The version is the one this skill was written for, so keep it as written.
 3. Note what's already changed in the target, so the report can tell the sync's changes apart:
    ```bash
    git -C <repo> status --short -- AGENTS.md CLAUDE.md context-packs
